@@ -25,6 +25,15 @@ BACKGROUND = (
     "Hallam, I joined **Trust Electric Heating**, where I now write the code behind the marketing."
 )
 
+REPO_URL = "https://github.com/harryjaxx/onrecord"
+OPEN_SOURCE = (
+    "onrecord",
+    "Voice-of-customer insights from sales calls, reviews and interviews, with every quote "
+    "checked word for word against its source.",
+    "PYTHON · MCP SERVER · AGENT SKILL",
+)
+TRY_IT = ["$ pip install onrecord", "$ onrecord demo", "# Claude Code", "/plugin marketplace add harryjaxx/onrecord"]
+
 BUILDS = [
     ("Closed-loop attribution",
      "CRM leads and sales flow back into Google Ads and Microsoft Ads as offline conversions, "
@@ -165,17 +174,31 @@ def card_frame(w, h, t, accent, uid):
 CARD_W = 404
 
 
-def build_card(i, title, body, tags, t):
+def build_card(i, title, body, tags, t, label=None):
     h = 214
     accent = t['violet'] if i % 2 == 0 else t['cyan']
     b = card_frame(CARD_W, h, t, accent, i)
     b += (f'<circle cx="28" cy="33" r="4" fill="{accent}"/>'
-          f'<text class="m" x="40" y="37.5" font-size="12" letter-spacing="1" fill="{t["muted"]}">{i + 1:02d}</text>'
+          f'<text class="m" x="40" y="37.5" font-size="12" letter-spacing="1" fill="{t["muted"]}">{escape(label or f"{i + 1:02d}")}</text>'
           f'<text class="s" x="24" y="76" font-size="19" font-weight="650" fill="{t["text"]}">{escape(title)}</text>')
     for j, line in enumerate(wrap(body, 14, CARD_W - 48)):
         b += f'<text class="s" x="24" y="{106 + j * 21}" font-size="14" fill="{t["muted"]}">{escape(line)}</text>'
     b += f'<text class="m" x="24" y="{h - 24}" font-size="11.5" letter-spacing=".6" fill="{t["tag"]}">{escape(tags)}</text>'
     return svg(CARD_W, h, b, f"{title}. {body} Tools: {tags.title()}.")
+
+
+def code_card(i, title, lines, footer, t):
+    h = 214
+    accent = t['violet'] if i % 2 == 0 else t['cyan']
+    b = card_frame(CARD_W, h, t, accent, f"c{i}")
+    b += (f'<circle cx="28" cy="33" r="4" fill="{accent}"/>'
+          f'<text class="m" x="40" y="37.5" font-size="12" letter-spacing="1" fill="{t["muted"]}">TRY IT</text>'
+          f'<text class="s" x="24" y="76" font-size="19" font-weight="650" fill="{t["text"]}">{escape(title)}</text>')
+    for j, line in enumerate(lines):
+        colour = t["muted"] if line.startswith("#") else t["chip_text"]
+        b += f'<text class="m" x="24" y="{102 + j * 19}" font-size="12.5" fill="{colour}">{escape(line)}</text>'
+    b += f'<text class="m" x="24" y="{h - 24}" font-size="11.5" letter-spacing=".6" fill="{t["tag"]}">{escape(footer)}</text>'
+    return svg(CARD_W, h, b, f"{title}: " + "; ".join(lines))
 
 
 def chip_rows(items):
@@ -216,9 +239,14 @@ def main():
     widths = {}
     for name, t in THEMES.items():
         (ASSETS / f"header-{name}.svg").write_text(header(t))
-        for key, text in (("background", "BACKGROUND"), ("build", "WHAT I BUILD"), ("toolkit", "TOOLKIT")):
+        for key, text in (("background", "BACKGROUND"), ("oss", "OPEN SOURCE"), ("build", "WHAT I BUILD"),
+                          ("toolkit", "TOOLKIT")):
             out, widths[key] = eyebrow(text, t)
             (ASSETS / f"label-{key}-{name}.svg").write_text(out)
+        name_, body_, tags_ = OPEN_SOURCE
+        (ASSETS / f"oss-1-{name}.svg").write_text(build_card(0, name_, body_, tags_, t, label="OPEN SOURCE · PYPI"))
+        (ASSETS / f"oss-2-{name}.svg").write_text(
+            code_card(1, "Try it in one line", TRY_IT, "GITHUB.COM/HARRYJAXX/ONRECORD", t))
         for i, (title, body, tags) in enumerate(BUILDS):
             (ASSETS / f"build-{i + 1}-{name}.svg").write_text(build_card(i, title, body, tags, t))
         for i, (title, items) in enumerate(TOOLS):
@@ -226,6 +254,10 @@ def main():
 
     md = [picture("header", f"{NAME}, {ROLE}. Marketing engineer.", CARD_W * 2 + 4), "",
           picture("label-background", "Background", widths["background"]), "", BACKGROUND, "", "<br>", "",
+          picture("label-oss", "Open source", widths["oss"]), "", "<p>",
+          f'<a href="{REPO_URL}">{picture("oss-1", f"{OPEN_SOURCE[0]}: {OPEN_SOURCE[1]}", CARD_W)}</a>',
+          f'<a href="{REPO_URL}">{picture("oss-2", "Try it: pip install onrecord, then onrecord demo", CARD_W)}</a>',
+          "</p>", "",
           picture("label-build", "What I build", widths["build"]), "", "<p>"]
     md += [picture(f"build-{i + 1}", f"{t}. {b}", CARD_W) for i, (t, b, _) in enumerate(BUILDS)]
     md += ["</p>", "", picture("label-toolkit", "Toolkit", widths["toolkit"]), "", "<p>"]

@@ -6,6 +6,13 @@ I came to engineering from the media side. I spent five years running paid media
 
 <br>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/label-oss-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/label-oss-light.svg"><img src="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/label-oss-light.svg" width="162" alt="Open source"></picture>
+
+<p>
+<a href="https://github.com/harryjaxx/onrecord"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/oss-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/oss-1-light.svg"><img src="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/oss-1-light.svg" width="404" alt="onrecord: Voice-of-customer insights from sales calls, reviews and interviews, with every quote checked word for word against its source."></picture></a>
+<a href="https://github.com/harryjaxx/onrecord"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/oss-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/oss-2-light.svg"><img src="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/oss-2-light.svg" width="404" alt="Try it: pip install onrecord, then onrecord demo"></picture></a>
+</p>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/label-build-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/label-build-light.svg"><img src="https://raw.githubusercontent.com/harryjaxx/harryjaxx/main/assets/label-build-light.svg" width="162" alt="What I build"></picture>
 
 <p>
